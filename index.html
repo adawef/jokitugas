@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jarvis Joki — Santai Aja, Tugas Beres!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071018;
+      --card: rgba(255, 255, 255, 0.03);
+      --glass: rgba(255, 255, 255, 0.04);
+      --accent: #2dd4bf;
+      /* toska neon */
+      --accent-2: #60a5fa;
+      --muted: #9fb8b3;
+      --text: #e6f7f3;
+      --glass-2: rgba(255, 255, 255, 0.02);
+    }
+
+    [data-theme="light"] {
+      --bg: linear-gradient(180deg, #f7fffb, #eafef6);
+      --card: rgba(2, 6, 23, 0.03);
+      --glass: rgba(2, 6, 23, 0.02);
+      --accent: #0ea5a4;
+      --accent-2: #2dd4bf;
+      --muted: #2b6b67;
+      --text: #03201f;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 18px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #012;
+      font-weight: 800;
+      font-family: Orbitron;
+      box-shadow: 0 8px 30px rgba(45, 212, 191, 0.08)
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px
+    }
+
+    .tag {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #022;
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 600
+    }
+
+    .toggle {
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: var(--card);
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 18px;
+    }
+
+    @media (max-width:980px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      box-shadow: 0 6px 30px rgba(2, 6, 23, 0.45)
+    }
+
+    .hero {
+      display: flex;
+      gap: 18px;
+      align-items: center
+    }
+
+    .hero-left {
+      flex: 1
+    }
+
+    .hero h2 {
+      font-family: Orbitron;
+      margin: 0;
+      color: var(--accent);
+      font-size: 24px
+    }
+
+    .hero p {
+      margin: 10px 0;
+      color: var(--muted)
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px
+    }
+
+    @media (max-width:680px) {
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .feature {
+      background: transparent;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      text-align: center
+    }
+
+    .feature h4 {
+      margin: 6px 0;
+      font-size: 15px
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+      text-align: left
+    }
+
+    .price-table th {
+      color: var(--accent)
+    }
+
+    .center {
+      text-align: center
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* right column/chat */
+    .side {
+      position: relative
+    }
+
+    .chatbox {
+      height: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .messages {
+      flex: 1;
+      overflow: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+      border: 1px solid rgba(255, 255, 255, 0.02)
+    }
+
+    .msg {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: flex-end
+    }
+
+    .bot {
+      justify-content: flex-start
+    }
+
+    .user {
+      justify-content: flex-end
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text)
+    }
+
+    .bubble.bot {
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.12), rgba(96, 165, 250, 0.06));
+      color: #012
+    }
+
+    .bubble.user {
+      background: linear-gradient(90deg, #0a84ff, #00e5a8);
+      color: #012;
+      font-weight: 700
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text)
+    }
+
+    .quick {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      font-size: 13px
+    }
+
+    /* order form */
+    .order-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .order-form input,
+    .order-form textarea,
+    .order-form select {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text)
+    }
+
+    textarea {
+      min-height: 80px
+    }
+
+    .row {
+      display: flex;
+      gap: 8px
+    }
+
+    .col {
+      flex: 1
+    }
+
+    /* calculator */
+    .calc {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px
+    }
+
+    .calc input {
+      width: 90px;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text)
+    }
+
+    /* tracker */
+    .tracker {
+      display: flex;
+      gap: 10px;
+      flex-direction: column
+    }
+
+    .status-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #012;
+      font-weight: 700;
+      display: inline-block
+    }
+
+    /* testimonials */
+    .testi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px
+    }
+
+    .card-t {
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.03)
+    }
+
+    footer {
+      margin-top: 22px;
+      padding: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    /* small animations */
+    .glow {
+      box-shadow: 0 8px 30px rgba(45, 212, 191, 0.08);
+      transform: translateY(0);
+      transition: transform .18s
+    }
+
+    .glow:active {
+      transform: translateY(2px)
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">J</div>
+        <div>
+          <h1>Jarvis Joki — Santai Aja, Tugas Beres!</h1>
+          <div class="tag">Teman Santai | Cepat | Rahasia</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="toggle" id="themeToggle" title="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:.9" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <small class="muted">Theme</small>
+        </div>
+
+        <div class="toggle" id="musicToggle" title="Toggle background music">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:.9" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 19V6l12-2v13" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <small class="muted">Musik</small>
+        </div>
+
+        <button class="btn glow" id="orderNowBtn">Pesan Sekarang</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- LEFT -->
+      <div>
+        <div class="panel hero">
+          <div class="hero-left">
+            <h2>Deadline ngejar? Santai — serahin ke Jarvis Joki.</h2>
+            <p class="muted">Isi quick order atau chat JokiBot. Estimasi otomatis & total harga langsung muncul — gampang dan cepat.</p>
+
+            <div class="features" aria-hidden="true">
+              <div class="feature">
+                <div style="font-size:22px">📚</div>
+                <h4>Penulisan Makalah</h4>
+                <div class="muted">Rp2.000 / halaman — rapi & sesuai format.</div>
+              </div>
+              <div class="feature">
+                <div style="font-size:22px">📊</div>
+                <h4>Analisis Data</h4>
+                <div class="muted">Rp20.000 (flat) — analisis sederhana & visual.</div>
+              </div>
+              <div class="feature">
+                <div style="font-size:22px">🖥️</div>
+                <h4>PPT & Presentasi</h4>
+                <div class="muted">Rp30.000 (flat) — desain & isi ringkas.</div>
+              </div>
+              <div class="feature">
+                <div style="font-size:22px">✍️</div>
+                <h4>Artikel / Esai</h4>
+                <div class="muted">Rp40.000 (flat) — 1000 kata & referensi opsional.</div>
+              </div>
+              <div class="feature">
+                <div style="font-size:22px">⏱️</div>
+                <h4>Fast Response</h4>
+                <div class="muted">Estimasi cepat & opsi kilat tersedia.</div>
+              </div>
+              <div class="feature">
+                <div style="font-size:22px">🔒</div>
+                <h4>Privasi</h4>
+                <div class="muted">File kamu hanya untuk pengerjaan — aman.</div>
+              </div>
+            </div>
+
+            <section class="panel" style="margin-top:16px">
+              <h3 class="muted">Kalkulator Harga</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center">
+                <div style="min-width:220px">
+                  <label class="muted">Jenis Tugas</label>
+                  <select id="calcType" style="width:100%;padding:10px;border-radius:8px;border:none;background:rgba(255,255,255,0.03);color:var(--text)">
+                    <option value="Makalah">Makalah (per halaman)</option>
+                    <option value="PPT">PPT (flat)</option>
+                    <option value="Artikel">Artikel (flat)</option>
+                    <option value="Analisis">Analisis Data (flat)</option>
+                  </select>
+                </div>
+
+                <div id="pagesWrap" style="display:flex;gap:8px;align-items:center">
+                  <div>
+                    <label class="muted">Jumlah Halaman</label>
+                    <input id="calcPages" type="number" min="1" value="1" style="padding:10px;border-radius:8px;border:none;background:rgba(255,255,255,0.03);color:var(--text)" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="muted">Harga</label>
+                  <div id="calcPrice" style="padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);min-width:140px">Rp0</div>
+                </div>
+              </div>
+              <div style="margin-top:10px" class="muted">Catatan: Harga final tergantung tingkat kesulitan & deadline (ada biaya kilat jika <24 jam).</div>
+            </section>
+
+            <section class="panel" style="margin-top:16px">
+              <h3 class="muted">Testimoni</h3>
+              <div class="testi">
+                <div class="card-t"><strong>Rani — Psikologi</strong>
+                  <div class="muted">“Gokil! Makalah 15 halaman beres semalam. 😭🔥”</div>
+                </div>
+                <div class="card-t"><strong>Dimas — Hukum</strong>
+                  <div class="muted">“PPTnya rapi & presentasi lancar. Recommended!”</div>
+                </div>
+                <div class="card-t"><strong>Siti — Ekonomi</strong>
+                  <div class="muted">“Analisis data bantu skripsi. Mantap.”</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- About / Why -->
+        <section class="panel" style="margin-top:14px">
+          <h3>Kenapa pilih Jarvis Joki</h3>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px">
+            <div style="flex:1;min-width:220px" class="feature">
+              <div style="font-size:22px">🧑‍🎓</div>
+              <h4>Tim Terlatih</h4>
+              <div class="muted">Dikerjakan oleh tim yang paham format & penelitian.</div>
+            </div>
+            <div style="flex:1;min-width:220px" class="feature">
+              <div style="font-size:22px">💬</div>
+              <h4>Chat Santai</h4>
+              <div class="muted">JokiBot jawab cepat & bantu susun pesan WA.</div>
+            </div>
+            <div style="flex:1;min-width:220px" class="feature">
+              <div style="font-size:22px">🔁</div>
+              <h4>Revisi</h4>
+              <div class="muted">Ada opsi revisi sesuai kesepakatan.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: Chat & Order -->
+      <aside class="side">
+        <div class="panel chatbox" id="chatWrap" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>JokiBot • Teman Santai</strong>
+              <div class="muted">Tanya harga, cara pesan, atau langsung bilang "pesan".</div>
+            </div>
+            <div class="muted">Online</div>
+          </div>
+
+          <div class="messages" id="messages" role="log"></div>
+
+          <div class="quick center">
+            <div class="chip" data-msg="Estimasi makalah 5 halaman">Estimasi makalah</div>
+            <div class="chip" data-msg="Bisa selesai besok?">Bisa selesai besok?</div>
+            <div class="chip" data-msg="Cara pesan">Cara pesan</div>
+            <div class="chip" data-msg="Kontak admin">Kontak admin</div>
+          </div>
+
+          <div class="input-area" style="margin-top:6px">
+            <input id="chatInput" placeholder="Ketik pesan... (contoh: estimasi untuk makalah 5 hlm)" />
+            <button class="btn" id="sendChat">Kirim</button>
+          </div>
+        </div>
+
+        <!-- Quick Order + Tracking -->
+        <div class="panel" style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><strong>Quick Order</strong>
+              <div class="muted">Isi & kirim WA / simpan untuk tracking</div>
+            </div>
+            <div class="muted">WA: <span class="code">+62 857-6269-3987</span></div>
+          </div>
+
+          <form id="quickOrder" class="order-form" style="margin-top:12px" onsubmit="return false;">
+            <input id="qoName" placeholder="Nama (contoh: Ryuuta)" required />
+            <input id="qoWA" placeholder="WhatsApp (contoh: 0812...)" required />
+            <select id="qoType">
+              <option value="Makalah">Makalah</option>
+              <option value="PPT">PPT</option>
+              <option value="Artikel">Artikel/Esai</option>
+              <option value="Analisis">Analisis Data</option>
+            </select>
+
+            <div class="row">
+              <div class="col"><input id="qoPages" placeholder="Jumlah halaman (untuk Makalah)" type="number" min="1" /></div>
+              <div class="col"><input id="qoDeadline" placeholder="Deadline (mis: 10 Okt)" /></div>
+            </div>
+
+            <textarea id="qoNote" placeholder="Catatan singkat (opsional)"></textarea>
+
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn" id="qoSend">Kirim & Chat WA</button>
+              <button type="button" class="btn ghost" id="qoSave">Simpan (tracking)</button>
+            </div>
+            <div id="qoSummary" style="margin-top:8px" class="muted"></div>
+          </form>
+
+          <div style="margin-top:12px">
+            <strong>Lacak Pesanan</strong>
+            <div class="muted">Masukkan kode order untuk cek status (tersimpan di browser)</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="trackCode" placeholder="Kode (contoh: JT-1234)" />
+              <button class="btn ghost" id="trackBtn">Cek</button>
+            </div>
+            <div id="trackResult" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © 2025 Jarvis Joki — Prototype. Nomor WA: <span class="code">+62 857-6269-3987</span>
+    </footer>
+  </div>
+
+  <!-- background music (optional) -->
+  <audio id="bgMusic" loop>
+    <!-- silent by default — replace src with your audiotrack if desired -->
+  </audio>
+
+  <script>
+    /* CONFIG */
+    const ADMIN_WA = '+6285762693987'; // NOMOR WA YANG KAMU BERIKAN (0857-6269-3987) */
+    /* THEME TOGGLE */
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      body.setAttribute('data-theme', body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+    /* MUSIC TOGGLE: simple on/off (no default audio included) */
+    const musicToggle = document.getElementById('musicToggle');
+    const bgMusic = document.getElementById('bgMusic');
+    let musicOn = false;
+    musicToggle.addEventListener('click', () => {
+      musicOn = !musicOn;
+      if (musicOn) {
+        appendMessage('Musik background: ON — (tidak ada track default, bisa ditambahkan nanti).', 'bot');
+      } else {
+        appendMessage('Musik background: OFF', 'bot');
+      }
+    });
+    /* CHATBOT: rule-based friendly responses */
+    const messagesEl = document.getElementById('messages');
+    const chatInput = document.getElementById('chatInput');
+    const sendChatBtn = document.getElementById('sendChat');
+    const quickChips = document.querySelectorAll('.chip');
+
+    function appendMessage(text, who = 'bot') {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'msg ' + (who === 'bot' ? 'bot' : 'user');
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble ' + (who === 'bot' ? 'bot' : 'user');
+      bubble.innerHTML = text;
+      wrapper.appendChild(bubble);
+      messagesEl.appendChild(wrapper);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+    appendMessage("Yo! Aku JokiBot — temen santai kamu. Mau estimasi harga, cara pesan, atau langsung 'pesan'? Ketik aja. 😎");
+
+    function botReply(raw) {
+      const msg = (raw || '').toLowerCase();
+      if (!msg) {
+        appendMessage('Ketik sesuatu, bro. Aku dengerin 😎');
+        return;
+      }
+      if (msg.includes('estimasi') || msg.includes('harga') || msg.match(/makalah|ppt|artikel|analisis/)) {
+        let type = 'Makalah';
+        if (msg.includes('ppt')) type = 'PPT';
+        else if (msg.includes('artikel') || msg.includes('esai')) type = 'Artikel';
+        else if (msg.includes('analisis') || msg.includes('excel') || msg.includes('data')) type = 'Analisis';
+        if (type === 'Makalah') {
+          // try extract pages
+          const pMatch = msg.match(/(\d+)\s*(halaman|hlm|page|pages)/);
+          const pages = pMatch ? parseInt(pMatch[1]) : null;
+          if (pages) {
+            const price = pages * 2000;
+            appendMessage(`Estimasi Makalah ${pages} halaman: <strong>Rp${price.toLocaleString()}</strong> (Rp2.000/halaman).`);
+          } else {
+            appendMessage('Makalah: Rp2.000 per halaman. Contoh: "estimasi makalah 5 halaman".');
+          }
+          return;
+        }
+        if (type === 'PPT') {
+          appendMessage('PPT: flat Rp30.000 (mis. 10 slide). Untuk jumlah slide banyak, sebutin jumlahnya.');
+          return;
+        }
+        if (type === 'Artikel') {
+          appendMessage('Artikel (1000 kata) mulai Rp40.000. Kalau mau panjang lain, sebutin.');
+          return;
+        }
+        if (type === 'Analisis') {
+          appendMessage('Analisis data sederhana mulai Rp20.000 — kirim sample data untuk estimasi tepat.');
+          return;
+        }
+      }
+      if (msg.includes('cara pesan') || (msg.includes('cara') && msg.includes('pesan'))) {
+        appendMessage('Mudah: isi Quick Order → klik "Kirim & Chat WA" → otomatis terbuka chat admin. Atau ketik "buat pesan" dan aku bantu susun template WA.');
+        return;
+      }
+      if (msg.includes('bisa selesai') || msg.includes('besok') || msg.includes('kilat') || msg.includes('cepat')) {
+        appendMessage('Bisa, tergantung kompleknya tugas. Untuk <24 jam biasanya ada biaya kilat. Mau kirim detail tugas sekarang?');
+        return;
+      }
+      if (msg.includes('kontak') || msg.includes('admin') || msg.includes('whatsapp')) {
+        appendMessage(`Admin via WA: <a href="https://wa.me/${ADMIN_WA.replace('+','')}" target="_blank" rel="noopener noreferrer">${ADMIN_WA}</a> — klik untuk chat langsung.`);
+        return;
+      }
+      if (msg.includes('pesan') || msg.includes('order')) {
+        appendMessage('Siap! Mau aku bantu susun template pesan WA? Ketik: "buat pesan: Nama; Jenis; Deadline; Catatan".');
+        return;
+      }
+      if (msg.includes('buat pesan') || msg.includes('bikin pesan') || msg.includes('template')) {
+        appendMessage('Contoh template: "Nama: Antum; Jenis: Makalah 5 hlm; Deadline: 10 Okt; Catatan: format APA". Aku susun jadi pesan WA otomatis.');
+        return;
+      }
+      if (msg.includes('halo') || msg.includes('hi') || msg.includes('hai') || msg.includes('yo')) {
+        appendMessage('Halo juga! Santuy aja, jelasin tugasmu sekilas biar aku bantu estimasi. 😎');
+        return;
+      }
+      // fallback
+      appendMessage('Wah oke — aku masih belajar bahasa manusia, tapi sebutin jenis tugas & deadline supaya aku kasih estimasi cepat. Mau chat admin? ketik "admin".');
+    }
+    /* chat send */
+    function sendChat() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendMessage(text, 'user');
+      chatInput.value = '';
+      setTimeout(() => botReply(text), 500 + Math.random() * 400);
+    }
+    document.getElementById('sendChat').addEventListener('click', sendChat);
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendChat();
+    });
+    quickChips.forEach(chip => chip.addEventListener('click', () => {
+      chatInput.value = chip.getAttribute('data-msg');
+      sendChat();
+    }));
+    /* CALCULATOR */
+    const calcType = document.getElementById('calcType');
+    const calcPages = document.getElementById('calcPages');
+    const calcPrice = document.getElementById('calcPrice');
+
+    function updateCalc() {
+      const type = calcType.value;
+      let total = 0;
+      if (type === 'Makalah') {
+        const pages = Math.max(1, Number(calcPages.value) || 1);
+        total = pages * 2000;
+        calcPages.parentElement.style.display = ''; // show pages
+      } else {
+        calcPages.parentElement.style.display = 'none';
+        if (type === 'PPT') total = 30000;
+        if (type === 'Artikel') total = 40000;
+        if (type === 'Analisis') total = 20000;
+      }
+      calcPrice.innerText = 'Rp' + total.toLocaleString();
+    }
+    calcType.addEventListener('change', updateCalc);
+    calcPages.addEventListener('input', updateCalc);
+    updateCalc();
+    /* QUICK ORDER -> WA + save */
+    const qoSend = document.getElementById('qoSend');
+    const qoSave = document.getElementById('qoSave');
+    const qoName = document.getElementById('qoName');
+    const qoWA = document.getElementById('qoWA');
+    const qoType = document.getElementById('qoType');
+    const qoPages = document.getElementById('qoPages');
+    const qoDeadline = document.getElementById('qoDeadline');
+    const qoNote = document.getElementById('qoNote');
+    const qoSummary = document.getElementById('qoSummary');
+
+    function genOrderCode() {
+      const n = Math.floor(Math.random() * 9000) + 1000;
+      return 'JT-' + n;
+    }
+
+    function saveOrderLocal(order) {
+      const existing = JSON.parse(localStorage.getItem('jt_orders') || '[]');
+      existing.push(order);
+      localStorage.setItem('jt_orders', JSON.stringify(existing));
+    }
+
+    function computeOrderPrice(type, pages) {
+      if (type === 'Makalah') {
+        return (Math.max(1, Number(pages) || 1) * 3000);
+      }
+      if (type === 'PPT') return 30000;
+      if (type === 'Artikel') return 40000;
+      if (type === 'Analisis') return 20000;
+      return 0;
+    }
+
+    function refreshQOSummary() {
+      const t = qoType.value;
+      const p = qoPages.value || 1;
+      const total = computeOrderPrice(t, p);
+      qoSummary.innerHTML = `Est. Harga: <strong>Rp${total.toLocaleString()}</strong>`;
+    }
+    qoType.addEventListener('change', refreshQOSummary);
+    qoPages.addEventListener('input', refreshQOSummary);
+    refreshQOSummary();
+    qoSend.addEventListener('click', () => {
+      const name = qoName.value.trim() || 'Anon';
+      const wa = qoWA.value.trim() || '-';
+      const type = qoType.value;
+      const pages = qoPages.value || (type === 'Makalah' ? 1 : 0);
+      const deadline = qoDeadline.value.trim() || '-';
+      const note = qoNote.value.trim() || '-';
+      const price = computeOrderPrice(type, pages);
+      const msg = `Halo admin, saya ${name}.%0APesan: ${type}${type==='Makalah' ? ' - '+pages+' hlm' : ''}.%0AEstimasi Harga: Rp${price.toLocaleString()}%0ADeadline: ${deadline}.%0ACatatan: ${note}%0ANomor: ${wa}`;
+      // open WA to admin (your provided number)
+      window.open(`https://wa.me/${ADMIN_WA.replace('+','')}?text=${encodeURIComponent(msg)}`, '_blank');
+      // save local
+      const code = genOrderCode();
+      const order = {
+        code,
+        name,
+        wa,
+        type,
+        pages,
+        deadline,
+        note,
+        status: 'Menunggu Konfirmasi',
+        created: Date.now()
+      };
+      saveOrderLocal(order);
+      appendMessage(`Sip! Order disimpan sementara dengan kode <span class="code">${code}</span>. Gunakan kode ini untuk tracking di website.`, 'bot');
+    });
+    qoSave.addEventListener('click', () => {
+      const name = qoName.value.trim() || 'Anon';
+      const wa = qoWA.value.trim() || '-';
+      const type = qoType.value;
+      const pages = qoPages.value || (type === 'Makalah' ? 1 : 0);
+      const deadline = qoDeadline.value.trim() || '-';
+      const note = qoNote.value.trim() || '-';
+      const code = genOrderCode();
+      const order = {
+        code,
+        name,
+        wa,
+        type,
+        pages,
+        deadline,
+        note,
+        status: 'Diproses',
+        created: Date.now()
+      };
+      saveOrderLocal(order);
+      appendMessage(`Order disimpan offline dengan kode <span class="code">${code}</span>. Cek di Lacak Pesanan.`, 'bot');
+    });
+    /* TRACKING */
+    const trackBtn = document.getElementById('trackBtn');
+    const trackCode = document.getElementById('trackCode');
+    const trackResult = document.getElementById('trackResult');
+
+    function getOrderByCode(code) {
+      const arr = JSON.parse(localStorage.getItem('jt_orders') || '[]');
+      return arr.find(o => o.code.toLowerCase() === code.toLowerCase());
+    }
+    trackBtn.addEventListener('click', () => {
+      const code = trackCode.value.trim();
+      if (!code) {
+        trackResult.innerHTML = '<div class="muted">Masukkan kode order dulu.</div>';
+        return;
+      }
+      const order = getOrderByCode(code);
+      if (!order) {
+        trackResult.innerHTML = `<div class="muted">Order tidak ditemukan. Pastikan kode benar dan disimpan di browser ini.</div>`;
+        return;
+      }
+      trackResult.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><strong>Kode:</strong> <span class="code">${order.code}</span><br/><span class="muted">${order.type} ${order.pages?('• '+order.pages+' hlm'):''} • Deadline: ${order.deadline}</span></div>
+      <div><span class="status-pill">${order.status}</span></div>
+    </div>
+    <div style="margin-top:8px" class="muted">Catatan: ${order.note}</div>
+    <div style="margin-top:10px"><button class="btn ghost" id="reqUpdate">Minta Update</button> <button class="btn" id="openWA">Chat Admin</button></div>
+  `;
+      document.getElementById('openWA').addEventListener('click', () => {
+        const msg = `Halo admin, saya mau cek order dengan kode ${order.code}. Mohon update status.`;
+        window.open(`https://wa.me/${ADMIN_WA.replace('+','')}?text=${encodeURIComponent(msg)}`, '_blank');
+      });
+      document.getElementById('reqUpdate').addEventListener('click', () => {
+        appendMessage('Oke, aku minta update ke tim (simulasi). Status akan di-set ke "Revisi" sementara.', 'bot');
+        updateOrderStatus(order.code, 'Revisi');
+        trackBtn.click();
+      });
+    });
+    /* update order status (local) */
+    function updateOrderStatus(code, newStatus) {
+      const arr = JSON.parse(localStorage.getItem('jt_orders') || '[]');
+      const idx = arr.findIndex(o => o.code === code);
+      if (idx >= 0) {
+        arr[idx].status = newStatus;
+        localStorage.setItem('jt_orders', JSON.stringify(arr));
+      }
+    }
+    /* simulate background status changes (demo only) */
+    window.addEventListener('load', () => {
+      const existing = JSON.parse(localStorage.getItem('jt_orders') || '[]');
+      if (existing.length === 0) {
+        appendMessage('Tips: klik "Simpan (tracking)" untuk generate kode order yang bisa kamu cek di Lacak Pesanan.', 'bot');
+      } else {
+        appendMessage('Kamu punya order tersimpan di browser. Cek pakai kode di Lacak Pesanan.', 'bot');
+      }
+      // demo: advance random order status occasionally
+      setInterval(() => {
+        const arr = JSON.parse(localStorage.getItem('jt_orders') || '[]');
+        if (!arr.length) return;
+        const i = Math.floor(Math.random() * arr.length);
+        const s = arr[i].status;
+        if (s === 'Menunggu Konfirmasi') arr[i].status = 'Diproses';
+        else if (s === 'Diproses') arr[i].status = 'Selesai';
+        else if (s === 'Revisi') arr[i].status = 'Diproses';
+        localStorage.setItem('jt_orders', JSON.stringify(arr));
+      }, 45000);
+    });
+    /* UX helpers */
+    document.getElementById('orderNowBtn').addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+      qoName.focus();
+      appendMessage('Sip! Isi Quick Order di samping ya. Mau aku bantu susun pesan WA? Ketik "buat pesan".', 'bot');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== chatInput) {
+        e.preventDefault();
+        chatInput.focus();
+      }
+    });
+    /* Accessibility small */
+    chatInput.setAttribute('aria-label', 'Chat with JokiBot');
+    /* Pre-fill calc pages visibility logic */
+    (function initCalcUI() {
+      // show/hide pages field based on type
+      function togglePagesVisibility() {
+        if (calcType.value === 'Makalah') {
+          document.getElementById('pagesWrap').style.display = 'flex';
+        } else {
+          document.getElementById('pagesWrap').style.display = 'none';
+        }
+      }
+      calcType.addEventListener('change', () => {
+        togglePagesVisibility();
+        updateCalc();
+        refreshQOSummary();
+      });
+      togglePagesVisibility();
+    })();
+  </script>
+</body>
+
+</html>
